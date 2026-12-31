@@ -133,4 +133,8 @@ export class ProductPage {
   async openRelated(index: number): Promise<void> {
     await this.relatedProducts.nth(index).click();
   }
+
+  async increaseQuantity(): Promise<void> {
+    await this.increaseQuantityButton.click();
+  }
 }

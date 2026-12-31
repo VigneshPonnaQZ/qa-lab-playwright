@@ -41,6 +41,11 @@ export class CartTable {
   readonly discount: Locator;
   readonly ecoDiscount: Locator;
   readonly total: Locator;
+  readonly clawHammerLineTotal: Locator;
+
+  quantity(name: string): Locator {
+    return this.root.getByRole('spinbutton', { name });
+  }
 
   constructor(readonly root: Locator) {
     this.rows = root.getByRole('row').filter({ has: root.page().getByRole('spinbutton') });
@@ -48,6 +53,7 @@ export class CartTable {
     this.discount = root.getByTestId('cart-discount');
     this.ecoDiscount = root.getByTestId('cart-eco-discount');
     this.total = root.getByTestId('cart-total');
+    this.clawHammerLineTotal = root.getByTestId('line-price');
   }
 
   row(productName: string): CartRow {
