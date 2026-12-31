@@ -24,6 +24,8 @@ export class ProductPage {
   readonly relatedHeading: Locator;
   readonly relatedProducts: Locator;
   readonly unavailableMessage: Locator;
+  readonly category: Locator;
+  readonly brand: Locator;
 
   /** The page opened on `productId`, for a spec that needs an id the `product` fixture does not hold (an unknown one). */
   static async openedOn(page: Page, productId: string): Promise<ProductPage> {
@@ -50,6 +52,8 @@ export class ProductPage {
     this.relatedHeading = page.getByRole('heading', { name: 'Related products' });
     this.relatedProducts = page.getByRole('link').filter({ has: page.getByRole('heading', { level: 5 }) });
     this.unavailableMessage = page.getByText(/not found|no longer available|unavailable/i);
+    this.category = page.getByLabel('category');
+    this.brand = page.getByLabel('brand');
   }
 
   get header() {
