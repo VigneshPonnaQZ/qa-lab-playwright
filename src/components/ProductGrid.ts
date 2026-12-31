@@ -23,6 +23,9 @@ export class ProductGrid {
   readonly names: Locator;
   readonly prices: Locator;
   readonly emptyState: Locator;
+  readonly safetyGogglesHeading: Locator;
+  readonly safetyGogglesImage: Locator;
+  readonly washersHeading: Locator;
 
   /** `cards` defaults to the shop grid; rentals render cards as plain elements and pass their own. */
   constructor(root: Locator, cards?: Locator) {
@@ -30,6 +33,9 @@ export class ProductGrid {
     this.names = this.cards.getByRole('heading', { level: 5 });
     this.prices = this.cards.getByTestId('product-price');
     this.emptyState = root.getByText('There are no products found.');
+    this.safetyGogglesHeading = root.getByRole('heading', { name: 'Safety Goggles' });
+    this.safetyGogglesImage = root.getByRole('img', { name: 'Safety Goggles', exact: true });
+    this.washersHeading = root.locator('.card').first().locator('.card-title');
   }
 
   card(name: string): ProductCard {
