@@ -40,6 +40,10 @@ export class FilterPanel {
     this.maxPrice = root.getByRole('slider', { name: 'ngx-slider-max' });
   }
 
+  checkbox(name: string): Locator {
+    return this.root.getByRole('checkbox', { name });
+  }
+
   category(name: string): Locator {
     return this.categories.getByRole('checkbox', { name, exact: true });
   }
@@ -111,5 +115,9 @@ export class FilterPanel {
     await handle.focus();
     for (let value = current; value > to; value--) await handle.press('ArrowLeft');
     for (let value = current; value < to; value++) await handle.press('ArrowRight');
+  }
+
+  async unfilterByCategory(name: string): Promise<void> {
+    await this.checkbox(name).click();
   }
 }

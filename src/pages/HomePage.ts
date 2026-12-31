@@ -15,6 +15,12 @@ export class HomePage {
   readonly heading: Locator;
   /** The banner picture over the heading: a click on the page that goes nowhere (the heading is behind it, so a click on that one is intercepted). */
   readonly banner: Locator;
+  heading2(name: string): Locator {
+    return this.page.getByRole('heading', { name });
+  }
+  image(name: string): Locator {
+    return this.page.getByRole('img', { name, exact: true });
+  }
   readonly search: SearchBar;
   readonly filters: FilterPanel;
   readonly grid: ProductGrid;
